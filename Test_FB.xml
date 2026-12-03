@@ -5,8 +5,12 @@
     <AttributeList>
       <Interface>
         <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
-          <Section Name="Input" />
-          <Section Name="Output" />
+          <Section Name="Input">
+            <Member Name="in1" Datatype="Bool" />
+          </Section>
+          <Section Name="Output">
+            <Member Name="out1" Datatype="Bool" />
+          </Section>
           <Section Name="InOut" />
           <Section Name="Static" />
           <Section Name="Temp" />
@@ -37,19 +41,22 @@
             <StatementList xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/StatementList/v5">
               <StlStatement UId="21">
                 <StlToken Text="A" />
-                <Access Scope="GlobalVariable">
+                <Access Scope="LocalVariable">
                   <Symbol>
-                    <Component Name="Tag_2" />
+                    <Component Name="in1" />
                   </Symbol>
                 </Access>
               </StlStatement>
               <StlStatement UId="24">
                 <StlToken Text="Assign" />
-                <Access Scope="GlobalVariable">
+                <Access Scope="LocalVariable">
                   <Symbol>
-                    <Component Name="Tag_4" />
+                    <Component Name="out1" />
                   </Symbol>
                 </Access>
+              </StlStatement>
+              <StlStatement UId="28">
+                <StlToken Text="EMPTY_LINE" />
               </StlStatement>
               <StlStatement UId="27">
                 <StlToken Text="EMPTY_LINE" />
