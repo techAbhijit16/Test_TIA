@@ -1,0 +1,182 @@
+﻿FUNCTION_BLOCK "FB_gen_groups"
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   VAR 
+      Sfb_Group_1000 : "Group_State";
+      Sfb_Group_1020 : "Group_State";
+      Sfb_Group_1030 : "Group_State";
+      Sfb_Group_1100 : "Group_State";
+      Sfb_Group_1200 : "Group_State";
+      Sfb_Group_TE01 : "Group_State";   // Test-Gruppe HMI
+      Sfb_Group_TE02 : "Group_State";   // Test-Gruppe HMI
+      Sfb_Group_Dummy { ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'} : "Group_State";
+   END_VAR
+
+   VAR_TEMP 
+      Externe_Stop : Bool;
+      Dummy : Bool;
+      Grs : Bool;
+   END_VAR
+
+
+BEGIN
+	// All groups are called up here and linked with their inputs and outputs and Safety.
+	// Also software groups.
+	// 
+	
+	REGION Example how to create a Hardwaregroup and a Softwaregroup
+	    //**** Hardwaregroup
+	    // #Sfb_Group_1000(Is_name := '1000',
+	    //                 Ix_maintenance_switch := "Ein_1000_Wrs",
+	    //                 Ix_NHB := "F_DB_Gruppen".st_Gruppe_1000.x_Emergency_area_ok,
+	    //                 Ix_group_contactor_on := "F_DB_Gruppen".st_Gruppe_1000.x_Grs_on,
+	    //                 Ix_feedback_error := "F_DB_Gruppen".st_Gruppe_1000.x_Grs_Feedback_Error,
+	    //                 Ix_reset := "F_DB_Gruppen".st_Gruppe_1000.x_Acknowledge,
+	    //                 Ix_fuse_drives := "Ein_1000_Motoren_Si_iO",
+	    //                 IOst_group := "DB_groups".G["Cui_Group_1000"],
+	    //                 IOast_place := "DB_places".P,
+	    //                 IOst_installation := "DB_installation",
+	    //                 IOdb_communication := "DB_communication");
+	    
+	    // // **** Software Group in the Hardwaregroup
+	    // #Sfb_Group_1010( //<-- Softwaregroup
+	    //                 Is_name            :='1010',//<-- Softwaregroup
+	    //                 Ix_maintenance_switch             :="Ein_1000_Wrs",//<-- Hardwaregroup
+	    //                 Ix_NHB             :="F_DB_Gruppen".st_Gruppe_1000.x_Emergency_area_ok,//<-- Hardwaregroup
+	    //                 Ix_group_contactor_on         :="F_DB_Gruppen".st_Gruppe_1000.x_Grs_on,//<-- Hardwaregroup
+	    //                 Ix_feedback_error  :="F_DB_Gruppen".st_Gruppe_1000.x_Grs_Feedback_Error,//<-- Hardwaregroup
+	    //                 Ix_reset           :="F_DB_Gruppen".st_Gruppe_1000.x_Acknowledge,//<-- Hardwaregroup
+	    //                 Ix_fuse_drives     :="Ein_1000_Motoren_Si_iO",//<-- Hardwaregroup
+	    //                 IOst_group        :="DB_groups".G["Cui_Group_1010"],//<-- Softwaregroup
+	    //                 IOast_place := "DB_places".P,
+	    //                 IOst_installation := "DB_installation",
+	    //                 IOdb_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group 1000
+	    // #Sfb_Group_1000(Is_name := '1000',
+	    //                 Ix_maintenance_switch := "Ein_1000_Wrs",
+	    //                 Ix_fuse_drives := "Ein_1000_Motoren_Si_iO",
+	    //                 Ix_F_Emergency_area_ok := "F_DB_groups".st_Group_1000.st_cmd.x_Emergency_area_ok,
+	    //                 Ix_F_Door_area_ok := "F_DB_groups".st_Group_1000.st_cmd.x_Door_area_ok,
+	    //                 Ix_F_bridging := "F_DB_groups".st_Group_1000.st_cmd.x_bridging,
+	    //                 Ix_F_Acknowledge := "F_DB_groups".st_Group_1000.st_cmd.x_Acknowledge,
+	    //                 Ix_F_Grs_Feedback_Error := "F_DB_groups".st_Group_1000.st_sta.x_Grs_Feedback_Error,
+	    //                 Ix_F_Grs_on := "F_DB_groups".st_Group_1000.st_sta.x_Grs_on,
+	    //                 IOst_group := "DB_groups".G["Cui_Group_1000"],
+	    //                 IOast_place := "DB_places".P,
+	    //                 IOst_installation := "DB_installation",
+	    //                 IOst_communication := "DB_communication");
+	    #Sfb_Group_1000(Is_name := '1000',
+	                    Ix_maintenance_switch := TRUE,
+	                    Ix_fuse_drives := TRUE,
+	                    Ix_F_Emergency_area_ok := TRUE,
+	                    Ix_F_Door_area_ok := TRUE,
+	                    Ix_F_bridging := "F_DB_groups".st_Group_1000.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge := "F_DB_groups".st_Group_1000.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error := FALSE,
+	                    Ix_F_Grs_on := TRUE,
+	                    IOst_group := "DB_groups".G["Cui_Group_1000"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group 1020
+	    #Sfb_Group_1020(Is_name := '1020',
+	                    Ix_maintenance_switch := "Ein_1021_Wrs",
+	                    Ix_fuse_drives := "Ein_1020_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:="F_DB_groups".st_Group_1020.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:="F_DB_groups".st_Group_1020.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:="F_DB_groups".st_Group_1020.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:="F_DB_groups".st_Group_1020.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:="F_DB_groups".st_Group_1020.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:="F_DB_groups".st_Group_1020.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_1020"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group 1030
+	    #Sfb_Group_1030(Is_name := '1030',
+	                    Ix_maintenance_switch := "Ein_1030_Wrs",
+	                    Ix_fuse_drives := "Ein_1030_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:="F_DB_groups".st_Group_1030.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:="F_DB_groups".st_Group_1030.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:="F_DB_groups".st_Group_1030.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:="F_DB_groups".st_Group_1030.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:="F_DB_groups".st_Group_1030.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:="F_DB_groups".st_Group_1030.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_1030"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group 1100
+	    #Sfb_Group_1100(Is_name := '1100',
+	                    Ix_maintenance_switch := "Ein_1100_Wrs",
+	                    Ix_fuse_drives := "Ein_1100_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:="F_DB_groups".st_Group_1100.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:="F_DB_groups".st_Group_1100.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:="F_DB_groups".st_Group_1100.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:="F_DB_groups".st_Group_1100.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:="F_DB_groups".st_Group_1100.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:="F_DB_groups".st_Group_1100.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_1100"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group 1200
+	    #Sfb_Group_1200(Is_name := '1200',
+	                    Ix_maintenance_switch := "Ein_1200_Wrs",
+	                    Ix_fuse_drives := "Ein_1200_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:="F_DB_groups".st_Group_1200.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:="F_DB_groups".st_Group_1200.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:="F_DB_groups".st_Group_1200.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:="F_DB_groups".st_Group_1200.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:="F_DB_groups".st_Group_1200.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:="F_DB_groups".st_Group_1200.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_1200"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group TE01 - Testgroup
+	    #Sfb_Group_TE01(Is_name := 'TE01',
+	                    Ix_maintenance_switch := TRUE, //"Ein_TE01_Wrs",
+	                    Ix_fuse_drives := True, //"Ein_TE01_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:="F_DB_groups".st_Group_TE01.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:="F_DB_groups".st_Group_TE01.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:="F_DB_groups".st_Group_TE01.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:="F_DB_groups".st_Group_TE01.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:="F_DB_groups".st_Group_TE01.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:="F_DB_groups".st_Group_TE01.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_TE01"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+	REGION Group TE02 - Testgroup
+	    #Sfb_Group_TE02(Is_name := 'TE02',
+	                    Ix_maintenance_switch := TRUE, //"Ein_TE02_Wrs",
+	                    Ix_fuse_drives := TRUE, //"Ein_TE02_Motoren_Si_iO",
+	                    Ix_F_Emergency_area_ok:= TRUE, //"F_DB_groups".st_Group_TE02.st_cmd.x_Emergency_area_ok,
+	                    Ix_F_Door_area_ok:= TRUE, //"F_DB_groups".st_Group_TE02.st_cmd.x_Door_area_ok,
+	                    Ix_F_bridging:= FALSE, //"F_DB_groups".st_Group_TE02.st_cmd.x_bridging,
+	                    Ix_F_Acknowledge:= FALSE, //"F_DB_groups".st_Group_TE02.st_cmd.x_Acknowledge,
+	                    Ix_F_Grs_Feedback_Error:= FALSE, //"F_DB_groups".st_Group_TE02.st_sta.x_Grs_Feedback_Error,
+	                    Ix_F_Grs_on:= TRUE, //"F_DB_groups".st_Group_TE02.st_sta.x_Grs_on,
+	                    IOst_group := "DB_groups".G["Cui_Group_TE02"],
+	                    IOast_place := "DB_places".P,
+	                    IOst_installation := "DB_installation",
+	                    IOst_communication := "DB_communication");
+	END_REGION
+	
+END_FUNCTION_BLOCK
+
