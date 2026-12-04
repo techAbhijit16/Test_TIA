@@ -33,7 +33,7 @@
             </Member>
           </Section>
           <Section Name="Output">
-            <Member Name="Hi_wrg" Datatype="Bool">
+            <Member Name="Hi" Datatype="Bool">
               <Comment>
                 <MultiLanguageText Lang="en-US">Hi Alarm</MultiLanguageText>
               </Comment>
@@ -53,7 +53,7 @@
                 <MultiLanguageText Lang="en-US">HiHi Shutdown Was First Out</MultiLanguageText>
               </Comment>
             </Member>
-            <Member Name="Lo_wrg" Datatype="Bool">
+            <Member Name="Lo" Datatype="Bool">
               <Comment>
                 <MultiLanguageText Lang="en-US">Lo Alarm</MultiLanguageText>
               </Comment>
@@ -88,7 +88,7 @@
                 <MultiLanguageText Lang="en-US">Overrange Alarm</MultiLanguageText>
               </Comment>
             </Member>
-            <Member Name="Scaled_Out" Datatype="Real">
+            <Member Name="Scaled" Datatype="Real">
               <Comment>
                 <MultiLanguageText Lang="en-US">Scaled Analog Value</MultiLanguageText>
               </Comment>
@@ -350,7 +350,7 @@
               <Blank UId="37" />
               <Access Scope="LocalVariable" UId="38">
                 <Symbol UId="39">
-                  <Component Name="Scaled_Out" UId="40" />
+                  <Component Name="Scaled" UId="40" />
                 </Symbol>
               </Access>
               <Blank UId="41" />
@@ -1190,7 +1190,7 @@
               <Blank Num="4" UId="29" />
               <Access Scope="LocalVariable" UId="30">
                 <Symbol UId="31">
-                  <Component Name="Scaled_Out" UId="32" />
+                  <Component Name="Scaled" UId="32" />
                 </Symbol>
               </Access>
               <Blank UId="33" />
@@ -1323,7 +1323,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="27">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="28">
@@ -1343,7 +1343,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="31">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Part Name="Contact" UId="32" />
@@ -1505,7 +1505,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="27">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="28">
@@ -1525,7 +1525,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="31">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Part Name="Contact" UId="32" />
@@ -1672,7 +1672,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="24">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="25">
@@ -1692,7 +1692,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="28">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="29">
@@ -1707,7 +1707,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="31">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Part Name="Contact" UId="32">
@@ -1856,7 +1856,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="24">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="25">
@@ -1876,7 +1876,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="28">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="29">
@@ -1891,7 +1891,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="31">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Part Name="Contact" UId="32">
@@ -2036,7 +2036,7 @@
               <Blank UId="29" />
               <Access Scope="LocalVariable" UId="30">
                 <Symbol UId="31">
-                  <Component Name="Scaled_Out" UId="32" />
+                  <Component Name="Scaled" UId="32" />
                 </Symbol>
               </Access>
               <Blank UId="33" />
@@ -2073,7 +2073,7 @@
               <Blank UId="57" />
               <Access Scope="LocalVariable" UId="58">
                 <Symbol UId="59">
-                  <Component Name="Scaled_Out" UId="60" />
+                  <Component Name="Scaled" UId="60" />
                 </Symbol>
               </Access>
               <Blank UId="61" />
@@ -2110,7 +2110,7 @@
               <Blank UId="85" />
               <Access Scope="LocalVariable" UId="86">
                 <Symbol UId="87">
-                  <Component Name="Scaled_Out" UId="88" />
+                  <Component Name="Scaled" UId="88" />
                 </Symbol>
               </Access>
               <Blank UId="89" />
@@ -2147,7 +2147,7 @@
               <Blank UId="113" />
               <Access Scope="LocalVariable" UId="114">
                 <Symbol UId="115">
-                  <Component Name="Scaled_Out" UId="116" />
+                  <Component Name="Scaled" UId="116" />
                 </Symbol>
               </Access>
               <Blank UId="117" />
@@ -2204,7 +2204,7 @@
               <Parts>
                 <Access Scope="LocalVariable" UId="21">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="22">
@@ -2328,7 +2328,7 @@
               <Parts>
                 <Access Scope="LocalVariable" UId="21">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="22">
@@ -2338,7 +2338,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="23">
                   <Symbol>
-                    <Component Name="Lo_wrg" />
+                    <Component Name="Lo" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="24">
@@ -2353,7 +2353,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="26">
                   <Symbol>
-                    <Component Name="Lo_wrg" />
+                    <Component Name="Lo" />
                   </Symbol>
                 </Access>
                 <Part Name="Lt" UId="27">
@@ -2452,7 +2452,7 @@
               <Parts>
                 <Access Scope="LocalVariable" UId="21">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="22">
@@ -2462,7 +2462,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="23">
                   <Symbol>
-                    <Component Name="Hi_wrg" />
+                    <Component Name="Hi" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="24">
@@ -2477,7 +2477,7 @@
                 </Access>
                 <Access Scope="LocalVariable" UId="26">
                   <Symbol>
-                    <Component Name="Hi_wrg" />
+                    <Component Name="Hi" />
                   </Symbol>
                 </Access>
                 <Part Name="Gt" UId="27">
@@ -2576,7 +2576,7 @@
               <Parts>
                 <Access Scope="LocalVariable" UId="21">
                   <Symbol>
-                    <Component Name="Scaled_Out" />
+                    <Component Name="Scaled" />
                   </Symbol>
                 </Access>
                 <Access Scope="LocalVariable" UId="22">
